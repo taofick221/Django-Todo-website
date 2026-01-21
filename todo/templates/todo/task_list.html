@@ -1,0 +1,44 @@
+{% extends "todo/base.html" %}
+{% block content %}
+
+<h2 class="mb-4">All Tasks</h2>
+
+<div class="row">
+    {% for task in tasks %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg border-0  {% if task.completed %}bg-success-subtle{% endif %}">
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {% if task.completed %}
+                        <s>{{ task.title }}</s>
+                    {% else %}
+                        {{ task.title }}
+                    {% endif %}
+                </h5>
+
+                <p class="card-text">
+                    {{ task.description }}
+                </p>
+
+                <!-- Toggle -->
+                <form method="post" action="{% url 'todo:task_toggle_complete' task.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-secondary{% endif %}">
+                        {% if task.completed %}Done{% else %}Mark{% endif %}
+                    </button>
+                </form>
+
+                <!-- Actions -->
+                <a href="{% url 'todo:task_update' task.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'todo:task_delete' task.pk %}" class="btn btn-sm btn-danger">Delete</a>
+
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No task available</p>
+    {% endfor %}
+</div>
+
+{% endblock content %}
